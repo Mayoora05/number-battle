@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Battle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="game-header">
+        <h1 class="game-logo">
+            NUMBER<br>
+            <span>BATTLE</span>
+        </h1>
+        <p class="subtitle">FIND THE SUM. WIN THE BATTLE.</p>
+    </header>
+
+    <!-- MAIN MENU -->
+    <section id="menuScreen" class="menu-box">
+
+        <h2>PLAYER LOGIN</h2>
+
+        <div class="input-group">
+            <label for="playerName">ENTER YOUR NAME</label>
+            <input type="text" id="playerName"
+                   placeholder="PLAYER NAME" maxlength="15">
+        </div>
+
+        <button id="createRoom" class="neon-button">
+            CREATE ROOM
+        </button>
+
+        <div class="separator">OR JOIN A BATTLE</div>
+
+        <div class="input-group">
+            <label for="roomCode">ENTER ROOM CODE</label>
+            <input type="text" id="roomCode"
+                   placeholder="ROOM CODE" maxlength="6">
+        </div>
+
+        <button id="joinRoom" class="pink-button">
+            JOIN ROOM
+        </button>
+
+        <p id="statusMessage"></p>
+    </section>
+
+
+    <!-- LOBBY -->
+    <section id="lobbyScreen" class="menu-box lobby-box" hidden>
+
+        <h2>WAITING LOBBY</h2>
+
+        <p class="room-label">YOUR ROOM CODE</p>
+        <div id="displayRoomCode" class="room-code-display">------</div>
+
+        <p class="waiting-text">
+            SHARE THIS CODE WITH YOUR FRIEND!
+        </p>
+
+        <div class="player-slots">
+
+            <div class="player-card">
+                <h3>PLAYER 1</h3>
+                <p id="playerOneName">Waiting...</p>
+                <span id="playerOneStatus">NOT READY</span>
+            </div>
+
+            <div class="player-card player-two">
+                <h3>PLAYER 2</h3>
+                <p id="playerTwoName">Waiting...</p>
+                <span id="playerTwoStatus">NOT READY</span>
+            </div>
+
+        </div>
+
+        <button id="readyButton" class="neon-button" disabled>
+            I'M READY!
+        </button>
+
+        <p id="lobbyMessage">WAITING FOR TWO PLAYERS...</p>
+    </section>
+
+
+    <!-- STARTING SCREEN -->
+    <section id="startingScreen" class="menu-box" hidden>
+        <h2 class="starting-title">GET READY!</h2>
+        <p class="coin-text">BOTH PLAYERS ARE READY!</p>
+        <p class="waiting-text">THE BATTLE IS ABOUT TO BEGIN...</p>
+    </section>
+
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" hidden>
+
+        <div class="target-box">
+            <p class="target-label">REACH THIS TOTAL</p>
+            <div id="targetNumber">?</div>
+
+            <div class="current-sum-box">
+                <p>YOUR CURRENT SUM</p>
+                <strong id="currentSum">0</strong>
+            </div>
+        </div>
+
+
+        <div class="game-info">
+
+            <div class="timer-box">
+                <span>TIME</span>
+                <strong id="timer">10</strong>
+            </div>
+
+            <p id="gameMessage">SELECT YOUR NUMBERS!</p>
+
+        </div>
+
+
+        <!-- PLAYER SCORES -->
+        <div class="score-board">
+
+            <div class="score-card">
+                <p id="gamePlayerOneName">PLAYER 1</p>
+                <strong id="playerOneScore">0</strong>
+            </div>
+
+            <div class="score-card player-two">
+                <p id="gamePlayerTwoName">PLAYER 2</p>
+                <strong id="playerTwoScore">0</strong>
+            </div>
+
+        </div>
+
+
+        <!-- NUMBER GRID -->
+        <div class="grid-container">
+            <div id="numberGrid" class="number-grid"></div>
+        </div>
+
+        <p class="grid-instruction">
+            SELECT ANY NUMBER OF CELLS TO REACH THE TARGET!
+        </p>
+
+    </section>
+
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="menu-box" hidden>
+
+        <h2 id="resultTitle">ROUND OVER!</h2>
+
+        <p id="resultMessage" class="result-message">
+            WELL PLAYED!
+        </p>
+
+        <div class="final-scores">
+
+            <div>
+                <span id="resultPlayerOneName">PLAYER 1</span>
+                <strong id="resultPlayerOneScore">0</strong>
+            </div>
+
+            <div>
+                <span id="resultPlayerTwoName">PLAYER 2</span>
+                <strong id="resultPlayerTwoScore">0</strong>
+            </div>
+
+        </div>
+
+        <button id="playAgainButton" class="neon-button">
+            PLAY AGAIN
+        </button>
+
+        <p id="playAgainMessage"></p>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 NUMBER BATTLE</p>
+        <p>2 PLAYERS • 1 WINNER</p>
+    </footer>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
